@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ఇంటి పన్ను డిమాండ్ నోటిసు — Gram Panchayat House Tax Demand Notice Generator</title>
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/notice.css" />
+  <script defer src="vendor/xlsx.full.min.js"></script>
+  <script defer src="js/number-to-words.js"></script>
+  <script defer src="js/default-data.js"></script>
+  <script defer src="js/excel-handler.js"></script>
+  <script defer src="js/notice-renderer.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body class="app-body">
+  <!-- Top Control Toolbar (Hidden on Print) -->
+  <header class="toolbar no-print" role="banner">
+    <div class="toolbar-brand">
+      <div class="brand-badge" aria-hidden="true">GP</div>
+      <div class="brand-text">
+        <h1>ఇంటి పన్ను డిమాండ్ నోటిసు</h1>
+        <p>Swarna Panchayat Bulk A4 Notice Generator</p>
+      </div>
+    </div>
+
+    <!-- Layout Density Selector -->
+    <div class="toolbar-group" aria-label="A4 Page Layout Density">
+      <span class="group-label">Notices / A4</span>
+      <div class="density-switcher" role="radiogroup" aria-label="Notices per A4 page">
+        <button type="button" class="density-btn" data-density="1" title="1 notice per A4 page (1×1)">1</button>
+        <button type="button" class="density-btn" data-density="2" title="2 notices per A4 page (1×2)">2</button>
+        <button type="button" class="density-btn active" data-density="4" title="4 notices per A4 page (2×2)">4</button>
+        <button type="button" class="density-btn" data-density="6" title="6 notices per A4 page (2×3)">6</button>
+        <button type="button" class="density-btn" data-density="8" title="8 notices per A4 page (2×4)">8</button>
+      </div>
+      <div class="sheet-stats" id="sheetStats" aria-live="polite">
+        <span class="stat-pill"><strong id="totalNoticesCount">0</strong> Notices</span>
+        <span class="stat-pill stat-pill-accent"><strong id="totalPagesCount">0</strong> A4 Pages</span>
+      </div>
+    </div>
+
+    <!-- Data & Action Controls -->
+    <div class="toolbar-actions">
+      <label class="btn btn-secondary file-upload-btn" for="excelFileInput">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <span>Upload Excel / CSV</span>
+        <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" hidden />
+      </label>
+
+      <button type="button" id="downloadSampleBtn" class="btn btn-ghost" title="Download sample Excel template with example records">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>Sample Excel</span>
+      </button>
+
+      <button type="button" id="printPdfBtn" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9" />
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          <rect x="6" y="14" width="12" height="8" />
+        </svg>
+        <span>Print / Save PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sub-bar: Data Status, Filter, Zoom, Reset -->
+  <div class="subbar no-print">
+    <div class="subbar-left">
+      <span class="data-badge" id="dataSourceBadge">Built-in Sample Data</span>
+      <span class="layout-descriptor" id="layoutDescriptor">4 per page (2 cols × 2 rows • 105mm × 148.5mm)</span>
+    </div>
+    <div class="subbar-right">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="search" id="searchInput" placeholder="Filter by Name / Assessment No..." aria-label="Filter notices" />
+      </div>
+      <div class="zoom-control" aria-label="Preview Zoom">
+        <button type="button" id="zoomOutBtn" class="icon-btn" title="Zoom Out">−</button>
+        <span id="zoomLabel">100%</span>
+        <button type="button" id="zoomInBtn" class="icon-btn" title="Zoom In">+</button>
+        <button type="button" id="zoomFitBtn" class="btn-link" title="Reset Zoom">Fit</button>
+      </div>
+      <button type="button" id="resetSampleBtn" class="btn-link" title="Restore built-in sample notices">Reset Sample</button>
+    </div>
+  </div>
+
+  <!-- Toast / Feedback Banner -->
+  <div id="statusToast" class="status-toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <!-- A4 Print & Preview Canvas -->
+  <main class="preview-workspace" id="previewWorkspace">
+    <div class="sheets-stage" id="sheetsContainer" data-layout="4">
+      <!-- A4 sheets generated dynamically by notice-renderer.js -->
+    </div>
+  </main>
+</body>
+</html>

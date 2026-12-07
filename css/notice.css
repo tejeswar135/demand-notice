@@ -1,0 +1,692 @@
+/* ==========================================================================
+   Swarna Panchayat House Tax Demand Notice — A4 Multi-Density Stylesheet
+   ========================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+/* Base A4 Sheet Container */
+.a4-sheet {
+  width: 210mm;
+  height: 297mm;
+  background: #ffffff;
+  box-shadow: 0 6px 26px rgba(15, 23, 42, 0.14);
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols, 2), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--grid-rows, 2), minmax(0, 1fr));
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.a4-sheet:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Per-Density CSS Custom Properties (1, 2, 4, 6, 8 per A4 Portrait)
+   -------------------------------------------------------------------------- */
+
+/* 1 Per Page: 210mm × 297mm (1 col × 1 row) */
+.sheets-stage[data-layout='1'] .a4-sheet {
+  --grid-cols: 1;
+  --grid-rows: 1;
+  --cell-pad: 10mm 13mm;
+  --logo-size: 66px;
+  --title-size: 21pt;
+  --header-pb: 7px;
+  --header-mb: 8px;
+  --header-border-w: 2.5px;
+  --loc-size: 10.2pt;
+  --loc-pad: 6px 14px;
+  --loc-mb: 8px;
+  --dot-size: 7px;
+  --assess-size: 10.2pt;
+  --assess-mb: 8px;
+  --banner-size: 10.2pt;
+  --banner-lh: 1.48;
+  --banner-pad: 9px 14px;
+  --banner-mb: 9px;
+  --addr-size: 10pt;
+  --addr-lh: 1.42;
+  --addr-pad: 8px 12px;
+  --addr-mb: 9px;
+  --addr-border-w: 4.5px;
+  --inst-size: 9.5pt;
+  --inst-lh: 1.42;
+  --inst-gap: 4px;
+  --inst-mb: 8px;
+  --meta-size: 9.3pt;
+  --meta-pad: 5px 10px;
+  --meta-mb: 9px;
+  --th-size: 8.6pt;
+  --th-sub-size: 8.3pt;
+  --td-size: 9.6pt;
+  --th-pad: 6px 5px;
+  --td-pad: 6.5px 6px;
+  --sign-size: 10.2pt;
+  --sign-mt: 10px;
+  --note-size: 8.5pt;
+  --note-lh: 1.42;
+  --note-mt: 7px;
+  --footer-size: 8pt;
+  --wm-size: 46pt;
+}
+
+/* 2 Per Page: 210mm × 148.5mm (1 col × 2 rows) */
+.sheets-stage[data-layout='2'] .a4-sheet {
+  --grid-cols: 1;
+  --grid-rows: 2;
+  --cell-pad: 3.5mm 8.5mm;
+  --logo-size: 36px;
+  --title-size: 13.5pt;
+  --header-pb: 3.5px;
+  --header-mb: 3.5px;
+  --header-border-w: 1.8px;
+  --loc-size: 7.8pt;
+  --loc-pad: 3px 9px;
+  --loc-mb: 3.5px;
+  --dot-size: 5px;
+  --assess-size: 7.8pt;
+  --assess-mb: 3.5px;
+  --banner-size: 7.5pt;
+  --banner-lh: 1.26;
+  --banner-pad: 4.5px 9px;
+  --banner-mb: 4px;
+  --addr-size: 7.6pt;
+  --addr-lh: 1.24;
+  --addr-pad: 3.5px 8px;
+  --addr-mb: 4px;
+  --addr-border-w: 3.5px;
+  --inst-size: 7pt;
+  --inst-lh: 1.22;
+  --inst-gap: 1.5px;
+  --inst-mb: 3.5px;
+  --meta-size: 7pt;
+  --meta-pad: 2.5px 7px;
+  --meta-mb: 4px;
+  --th-size: 6.5pt;
+  --th-sub-size: 6.3pt;
+  --td-size: 7.4pt;
+  --th-pad: 3px 3.5px;
+  --td-pad: 3px 4px;
+  --sign-size: 7.6pt;
+  --sign-mt: 4px;
+  --note-size: 6.3pt;
+  --note-lh: 1.22;
+  --note-mt: 3px;
+  --footer-size: 6pt;
+  --wm-size: 30pt;
+}
+
+/* 4 Per Page: 105mm × 148.5mm (2 cols × 2 rows) */
+.sheets-stage[data-layout='4'] .a4-sheet {
+  --grid-cols: 2;
+  --grid-rows: 2;
+  --cell-pad: 3.2mm 3.8mm;
+  --logo-size: 28px;
+  --title-size: 10.6pt;
+  --header-pb: 2.5px;
+  --header-mb: 3px;
+  --header-border-w: 1.5px;
+  --loc-size: 6.4pt;
+  --loc-pad: 2.5px 6px;
+  --loc-mb: 3px;
+  --dot-size: 4px;
+  --assess-size: 6.5pt;
+  --assess-mb: 3px;
+  --banner-size: 6.3pt;
+  --banner-lh: 1.25;
+  --banner-pad: 3.5px 6px;
+  --banner-mb: 3px;
+  --addr-size: 6.4pt;
+  --addr-lh: 1.22;
+  --addr-pad: 3px 6px;
+  --addr-mb: 3px;
+  --addr-border-w: 3px;
+  --inst-size: 5.9pt;
+  --inst-lh: 1.22;
+  --inst-gap: 1.2px;
+  --inst-mb: 3px;
+  --meta-size: 5.8pt;
+  --meta-pad: 2px 5px;
+  --meta-mb: 3px;
+  --th-size: 5.4pt;
+  --th-sub-size: 5.2pt;
+  --td-size: 6.1pt;
+  --th-pad: 2.5px 2px;
+  --td-pad: 2.8px 2.5px;
+  --sign-size: 6.4pt;
+  --sign-mt: 3.5px;
+  --note-size: 5.4pt;
+  --note-lh: 1.21;
+  --note-mt: 2.5px;
+  --footer-size: 5.2pt;
+  --wm-size: 21pt;
+}
+
+/* 6 Per Page: 105mm × 99mm (2 cols × 3 rows) */
+.sheets-stage[data-layout='6'] .a4-sheet {
+  --grid-cols: 2;
+  --grid-rows: 3;
+  --cell-pad: 2mm 2.8mm;
+  --logo-size: 20px;
+  --title-size: 8.8pt;
+  --header-pb: 1.5px;
+  --header-mb: 2px;
+  --header-border-w: 1.2px;
+  --loc-size: 5.3pt;
+  --loc-pad: 1.5px 4.5px;
+  --loc-mb: 2px;
+  --dot-size: 3.2px;
+  --assess-size: 5.4pt;
+  --assess-mb: 2px;
+  --banner-size: 5.1pt;
+  --banner-lh: 1.18;
+  --banner-pad: 2.5px 4.5px;
+  --banner-mb: 2px;
+  --addr-size: 5.2pt;
+  --addr-lh: 1.16;
+  --addr-pad: 2px 4.5px;
+  --addr-mb: 2px;
+  --addr-border-w: 2.5px;
+  --inst-size: 4.8pt;
+  --inst-lh: 1.14;
+  --inst-gap: 0.8px;
+  --inst-mb: 1.5px;
+  --meta-size: 4.75pt;
+  --meta-pad: 1.5px 4px;
+  --meta-mb: 2px;
+  --th-size: 4.55pt;
+  --th-sub-size: 4.5pt;
+  --td-size: 5.1pt;
+  --th-pad: 1.5px 1.5px;
+  --td-pad: 1.6px 2px;
+  --sign-size: 5.3pt;
+  --sign-mt: 2px;
+  --note-size: 4.4pt;
+  --note-lh: 1.13;
+  --note-mt: 1.5px;
+  --footer-size: 4.35pt;
+  --wm-size: 18pt;
+}
+
+/* 8 Per Page: 105mm × 74.25mm (2 cols × 4 rows) */
+.sheets-stage[data-layout='8'] .a4-sheet {
+  --grid-cols: 2;
+  --grid-rows: 4;
+  --cell-pad: 1.2mm 2.2mm;
+  --logo-size: 15px;
+  --title-size: 7.4pt;
+  --header-pb: 1px;
+  --header-mb: 1px;
+  --header-border-w: 1px;
+  --loc-size: 4.55pt;
+  --loc-pad: 1px 3.5px;
+  --loc-mb: 1px;
+  --dot-size: 2.5px;
+  --assess-size: 4.55pt;
+  --assess-mb: 1px;
+  --banner-size: 4.3pt;
+  --banner-lh: 1.1;
+  --banner-pad: 1.5px 3.5px;
+  --banner-mb: 1px;
+  --addr-size: 4.45pt;
+  --addr-lh: 1.1;
+  --addr-pad: 1.2px 3.5px;
+  --addr-mb: 1px;
+  --addr-border-w: 2px;
+  --inst-size: 4.05pt;
+  --inst-lh: 1.07;
+  --inst-gap: 0.4px;
+  --inst-mb: 1px;
+  --meta-size: 4.05pt;
+  --meta-pad: 1px 3px;
+  --meta-mb: 1px;
+  --th-size: 3.85pt;
+  --th-sub-size: 3.8pt;
+  --td-size: 4.3pt;
+  --th-pad: 1px 1.2px;
+  --td-pad: 1px 1.5px;
+  --sign-size: 4.45pt;
+  --sign-mt: 1px;
+  --note-size: 3.7pt;
+  --note-lh: 1.06;
+  --note-mt: 1px;
+  --footer-size: 3.65pt;
+  --wm-size: 14pt;
+}
+
+/* --------------------------------------------------------------------------
+   Notice Grid Cell & Dashed Cut-Lines
+   -------------------------------------------------------------------------- */
+
+.notice-cell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: var(--cell-pad);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* 2 Per Page: horizontal cut-line after row 1 */
+.sheets-stage[data-layout='2'] .notice-cell:nth-child(1) {
+  border-bottom: 1px dashed #94a3b8;
+}
+
+/* 4 Per Page: vertical cut-line on col 1, horizontal cut-line on row 1 */
+.sheets-stage[data-layout='4'] .notice-cell:nth-child(odd) {
+  border-right: 1px dashed #94a3b8;
+}
+.sheets-stage[data-layout='4'] .notice-cell:nth-child(-n + 2) {
+  border-bottom: 1px dashed #94a3b8;
+}
+
+/* 6 Per Page: vertical cut-line on col 1, horizontal cut-line on rows 1-2 */
+.sheets-stage[data-layout='6'] .notice-cell:nth-child(odd) {
+  border-right: 1px dashed #94a3b8;
+}
+.sheets-stage[data-layout='6'] .notice-cell:nth-child(-n + 4) {
+  border-bottom: 1px dashed #94a3b8;
+}
+
+/* 8 Per Page: vertical cut-line on col 1, horizontal cut-line on rows 1-3 */
+.sheets-stage[data-layout='8'] .notice-cell:nth-child(odd) {
+  border-right: 1px dashed #94a3b8;
+}
+.sheets-stage[data-layout='8'] .notice-cell:nth-child(-n + 6) {
+  border-bottom: 1px dashed #94a3b8;
+}
+
+/* --------------------------------------------------------------------------
+   Notice Card Internal Structure (Swarna Panchayat Layout)
+   -------------------------------------------------------------------------- */
+
+.notice-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', 'Segoe UI', sans-serif;
+  color: #111827;
+  overflow: hidden;
+}
+
+/* Diagonal Watermark */
+.notice-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.notice-watermark span {
+  font-size: var(--wm-size);
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(138, 21, 56, 0.05);
+  transform: rotate(-28deg);
+  white-space: nowrap;
+}
+
+.notice-body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* Header Row */
+.notice-header {
+  display: grid;
+  grid-template-columns: calc(var(--logo-size) * 1.35) 1fr calc(var(--logo-size) * 1.35);
+  align-items: center;
+  gap: 6px;
+  padding-bottom: var(--header-pb);
+  margin-bottom: var(--header-mb);
+  border-bottom: var(--header-border-w) solid #15803d;
+}
+
+.logo-slot {
+  height: var(--logo-size);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.ap-logo {
+  justify-content: flex-start;
+}
+
+.pr-logo {
+  justify-content: flex-end;
+}
+
+.logo-slot img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.notice-title {
+  margin: 0;
+  text-align: center;
+  color: #c81e1e;
+  font-size: var(--title-size);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.1px;
+}
+
+/* Location Pill Strip */
+.location-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  background: #fbf9f4;
+  border: 1px solid #eadec2;
+  border-radius: 999px;
+  padding: var(--loc-pad);
+  margin-bottom: var(--loc-mb);
+  font-size: var(--loc-size);
+  line-height: 1.2;
+}
+
+.loc-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #374151;
+}
+
+.loc-dot {
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: #d4a017;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.loc-label {
+  color: #4b5563;
+  font-weight: 600;
+}
+
+.loc-value {
+  color: #111827;
+  font-weight: 700;
+}
+
+/* Assessment Row */
+.assessment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--assess-size);
+  line-height: 1.2;
+  margin-bottom: var(--assess-mb);
+  color: #1f2937;
+}
+
+.assessment-row strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+/* Maroon Amount Banner */
+.amount-banner {
+  background: linear-gradient(135deg, #8a1538 0%, #6b0f2a 100%);
+  color: #ffffff;
+  font-size: var(--banner-size);
+  line-height: var(--banner-lh);
+  padding: var(--banner-pad);
+  margin-bottom: var(--banner-mb);
+  border-radius: 4px;
+  text-align: justify;
+  font-weight: 500;
+}
+
+.banner-highlight {
+  color: #ffeb3b;
+  font-weight: 800;
+}
+
+/* Addressee Box */
+.addressee-box {
+  background: #eef7f1;
+  border-left: var(--addr-border-w) solid #0d5c36;
+  padding: var(--addr-pad);
+  margin-bottom: var(--addr-mb);
+  border-radius: 0 4px 4px 0;
+  font-size: var(--addr-size);
+  line-height: var(--addr-lh);
+}
+
+.addressee-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+}
+
+.addressee-label {
+  color: #374151;
+  font-weight: 600;
+}
+
+.addressee-name {
+  color: #0d5c36;
+  font-weight: 800;
+}
+
+.addressee-relation {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* Compact inline formatting for 8 per page to guarantee zero overflow */
+.sheets-stage[data-layout='8'] .addressee-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1px 6px;
+}
+
+/* Instructions & Fixed Metadata */
+.instructions-list {
+  list-style: none;
+  margin: 0 0 var(--inst-mb) 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--inst-gap);
+  font-size: var(--inst-size);
+  line-height: var(--inst-lh);
+  color: #1f2937;
+}
+
+.instructions-list li {
+  position: relative;
+  padding-left: 8px;
+}
+
+.instructions-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #8a1538;
+  font-weight: 700;
+}
+
+.fixed-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 3px;
+  padding: var(--meta-pad);
+  margin-bottom: var(--meta-mb);
+  font-size: var(--meta-size);
+  line-height: 1.2;
+  color: #334155;
+}
+
+.fixed-meta-bar strong {
+  color: #0f172a;
+}
+
+/* 7-Column Demand Table */
+.demand-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin: 0;
+}
+
+.demand-table th,
+.demand-table td {
+  border: 1px solid #cbd5e1;
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.demand-table thead tr.header-titles th {
+  background: #0d5c36;
+  color: #ffffff;
+  font-size: var(--th-size);
+  line-height: 1.14;
+  font-weight: 700;
+  padding: var(--th-pad);
+  border-color: #0b4a2b;
+}
+
+.demand-table thead tr.header-numbers th {
+  background: #146c43;
+  color: #ffffff;
+  font-size: var(--th-sub-size);
+  line-height: 1.1;
+  font-weight: 700;
+  padding: 1.5px 2px;
+  border-color: #0b4a2b;
+}
+
+.demand-table tbody td {
+  font-size: var(--td-size);
+  line-height: 1.18;
+  padding: var(--td-pad);
+  color: #111827;
+  font-weight: 600;
+}
+
+.demand-table tbody td.num-col {
+  font-variant-numeric: tabular-nums;
+}
+
+.demand-table tfoot tr.total-row td {
+  background: #e6f4ea;
+  color: #0d5c36;
+  font-size: var(--td-size);
+  line-height: 1.18;
+  font-weight: 800;
+  padding: var(--td-pad);
+  border-color: #b7dec6;
+}
+
+.demand-table tfoot tr.total-row td.total-label {
+  text-align: right;
+  padding-right: 6px;
+}
+
+/* Column widths optimized for 7 columns */
+.col-sl { width: 6.5%; }
+.col-year { width: 12%; }
+.col-head { width: 12.5%; }
+.col-demand { width: 18%; }
+.col-rebate { width: 17%; }
+.col-before { width: 17%; }
+.col-after { width: 17%; }
+
+/* Zero Artificial Gap Below Table: Signature & Notes Immediately Follow */
+.signature-line {
+  margin-top: var(--sign-mt);
+  text-align: right;
+  font-size: var(--sign-size);
+  font-weight: 800;
+  color: #0d5c36;
+  line-height: 1.2;
+}
+
+.statutory-notes {
+  margin-top: var(--note-mt);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+  font-size: var(--note-size);
+  line-height: var(--note-lh);
+  color: #374151;
+  text-align: left;
+}
+
+.sheets-stage[data-layout='1'] .statutory-notes,
+.sheets-stage[data-layout='2'] .statutory-notes {
+  text-align: justify;
+}
+
+.sheets-stage[data-layout='8'] .statutory-notes {
+  gap: 0.5px;
+}
+
+.note-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 3.5px;
+}
+
+.note-gamani strong {
+  color: #8a1538;
+}
+
+.note-diamond {
+  color: #d4a017;
+  font-size: 0.9em;
+  line-height: 1.1;
+  flex-shrink: 0;
+}
+
+.system-footer {
+  margin-top: 1.5px;
+  text-align: center;
+  font-size: var(--footer-size);
+  line-height: 1.15;
+  color: #64748b;
+  font-style: italic;
+}
+
+@media print {
+  .a4-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+}
